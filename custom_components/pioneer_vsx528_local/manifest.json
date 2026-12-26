@@ -1,7 +1,7 @@
 {
   "domain": "pioneer_vsx528_local",
   "name": "Pioneer VSX-528 Local",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "config_flow": true,
   "documentation": "https://github.com/gfrantsau/pioneer-vsx-528-local",
   "issue_tracker": "https://github.com/gfrantsau/pioneer-vsx-528-local/issues",
