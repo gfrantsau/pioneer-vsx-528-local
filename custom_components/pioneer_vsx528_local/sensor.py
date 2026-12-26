@@ -53,8 +53,8 @@ class PioneerSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def available(self) -> bool:
-        """Return whether AVR is reachable."""
-        return self._pioneer.available
+        """Return whether AVR and this value are available."""
+        return self._pioneer.available and self.native_value is not None
 
 
 class ReceiverModelSensor(PioneerSensor):
