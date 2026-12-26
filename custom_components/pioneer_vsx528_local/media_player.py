@@ -6,7 +6,6 @@ from typing import Any
 
 import voluptuous as vol
 from aiopioneer.const import Zone
-from homeassistant.const import ATTR_ENTITY_ID
 
 from homeassistant.components.media_player import (
     MediaPlayerEntity,
@@ -33,16 +32,14 @@ from .const import (
 )
 from .coordinator import PioneerCoordinator
 
-SEND_COMMAND_SCHEMA = vol.Schema(
+SEND_COMMAND_SCHEMA = cv.make_entity_service_schema(
     {
-        vol.Required(ATTR_ENTITY_ID): cv.comp_entity_ids,
         vol.Required(ATTR_COMMAND): cv.string,
         vol.Optional(ATTR_ARGS, default=[]): cv.ensure_list,
     }
 )
-SET_TONE_SCHEMA = vol.Schema(
+SET_TONE_SCHEMA = cv.make_entity_service_schema(
     {
-        vol.Required(ATTR_ENTITY_ID): cv.comp_entity_ids,
         vol.Optional(ATTR_TONE): vol.Any("ON", "OFF"),
         vol.Optional(ATTR_TREBLE): vol.All(vol.Coerce(int), vol.Range(min=-6, max=6)),
         vol.Optional(ATTR_BASS): vol.All(vol.Coerce(int), vol.Range(min=-6, max=6)),
