@@ -96,7 +96,6 @@ class PioneerZone(CoordinatorEntity, MediaPlayerEntity):
             model=self._pioneer.properties.amp.get("model"),
             sw_version=self._pioneer.properties.amp.get("software_version"),
             name=self._runtime.name,
-            configuration_url=f"http://{self._pioneer.host}",
         )
 
     @property
