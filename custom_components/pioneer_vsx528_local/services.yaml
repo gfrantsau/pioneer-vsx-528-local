@@ -1,0 +1,55 @@
+send_command:
+  name: Send command
+  description: Send an aiopioneer command to the Pioneer VSX-528.
+  target:
+    entity:
+      integration: pioneer_vsx528_local
+      domain: media_player
+  fields:
+    command:
+      name: Command
+      description: aiopioneer command name.
+      required: true
+      selector:
+        text:
+    args:
+      name: Arguments
+      description: Optional positional command arguments.
+      required: false
+      selector:
+        object:
+
+set_tone:
+  name: Set tone
+  description: Set tone mode, treble and bass for a Pioneer zone.
+  target:
+    entity:
+      integration: pioneer_vsx528_local
+      domain: media_player
+  fields:
+    tone:
+      name: Tone
+      required: false
+      selector:
+        select:
+          options:
+            - "ON"
+            - "OFF"
+    treble:
+      name: Treble
+      required: false
+      selector:
+        number:
+          min: -6
+          max: 6
+          step: 1
+          mode: slider
+    bass:
+      name: Bass
+      required: false
+      selector:
+        number:
+          min: -6
+          max: 6
+          step: 1
+          mode: slider
