@@ -24,4 +24,6 @@ TCP port `8102` is the standard Pioneer IP-control port.
 
 ## Notes
 
+The VSX-528 is known to time out when older Pioneer source-name discovery is used indiscriminately. This integration therefore uses the documented VSX-528 source IDs directly instead of blocking startup on a full 0-99 source scan.
+
 The receiver must expose its network control interface. For reliable control while the receiver is in standby, enable the relevant network standby/control setting on the receiver.
