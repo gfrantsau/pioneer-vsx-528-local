@@ -1,0 +1,13 @@
+{
+  "domain": "pioneer_vsx528_local",
+  "name": "Pioneer VSX-528 Local",
+  "version": "0.1.0",
+  "config_flow": true,
+  "documentation": "https://github.com/gfrantsau/pioneer-vsx-528-local",
+  "issue_tracker": "https://github.com/gfrantsau/pioneer-vsx-528-local/issues",
+  "integration_type": "hub",
+  "requirements": ["aiopioneer==0.11.0"],
+  "codeowners": ["@gfrantsau"],
+  "iot_class": "local_push",
+  "loggers": ["pioneer_vsx528_local", "aiopioneer"]
+}
