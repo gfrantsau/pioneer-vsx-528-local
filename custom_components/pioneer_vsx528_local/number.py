@@ -60,7 +60,7 @@ class FMFrequencyNumber(CoordinatorEntity, NumberEntity):
     @property
     def native_value(self) -> float | None:
         """Return current FM frequency."""
-        value = self._pioneer.properties.tuner.get("fm_frequency")
+        value = self._pioneer.properties.tuner.get("frequency")
         return float(value) if value is not None else None
 
     async def async_set_native_value(self, value: float) -> None:
