@@ -22,6 +22,7 @@ from .const import (
     MANUFACTURER,
     MODEL_PREFIX,
     PLATFORMS,
+    VSX_528_SOURCES,
     PioneerData,
 )
 from .coordinator import PioneerCoordinator
@@ -53,8 +54,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await pioneer.query_zones()
         if Zone.Z1 not in pioneer.properties.zones:
             raise ConfigEntryNotReady("Main Zone was not discovered")
-        if not pioneer.properties.source_id_to_name:
-            await pioneer.build_source_dict()
+        pioneer.properties.set_source_dict(VSX_528_SOURCES)
         await pioneer.refresh()
     except AVRConnectError as err:
         await pioneer.shutdown()
