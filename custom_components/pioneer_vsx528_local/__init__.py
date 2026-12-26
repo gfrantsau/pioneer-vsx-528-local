@@ -12,6 +12,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 
 from .const import (
     CONF_HOST,
@@ -74,6 +75,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     pioneer.set_zone_callback(Zone.ALL, coordinator.notify)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = (runtime, coordinator)
+
+    entity_registry = er.async_get(hass)
+    for entity in list(entity_registry.entities.values()):
+        if entity.config_entry_id == entry.entry_id and entity.domain in {"number", "sensor"}:
+            entity_registry.async_remove(entity.entity_id)
 
     device_registry = dr.async_get(hass)
     mac = pioneer.properties.amp.get("mac_addr")
