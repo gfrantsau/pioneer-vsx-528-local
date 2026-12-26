@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from aiopioneer.const import TunerBand
+from aiopioneer.const import TunerBand, Zone
 
 from homeassistant.components.number import NumberEntity
 from homeassistant.config_entries import ConfigEntry
@@ -55,7 +55,7 @@ class FMFrequencyNumber(CoordinatorEntity, NumberEntity):
     @property
     def available(self) -> bool:
         """Return whether the tuner is the active source."""
-        source_id = self._pioneer.properties.source_id.get(TunerBand.FM and __import__("aiopioneer.const", fromlist=["Zone"]).Zone.Z1)
+        source_id = self._pioneer.properties.source_id.get(Zone.Z1)
         source_name = (
             self._pioneer.properties.get_source_name(source_id)
             if source_id is not None
