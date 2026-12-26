@@ -56,3 +56,4 @@ class PioneerData:
     pioneer: PioneerAVR
     name: str
     entry_id: str
+    last_listening_mode: str | None = None
