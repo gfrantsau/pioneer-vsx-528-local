@@ -55,7 +55,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if Zone.Z1 not in pioneer.properties.zones:
             raise ConfigEntryNotReady("Main Zone was not discovered")
         pioneer.properties.set_source_dict(VSX_528_SOURCES)
-        await pioneer.refresh()
+        for zone in pioneer.properties.zones:
+            await pioneer.send_command(
+                "query_mute",
+                zone=zone,
+                ignore_error=True,
+                wait_for_response=False,
+            )
+            await pioneer.send_command(
+                "query_source",
+                zone=zone,
+                ignore_error=True,
+                wait_for_response=False,
+            )
     except AVRConnectError as err:
         await pioneer.shutdown()
         raise ConfigEntryNotReady(
