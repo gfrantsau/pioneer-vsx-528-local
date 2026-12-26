@@ -46,7 +46,7 @@ VSX_528_SOURCES = {
     49: "Game",
 }
 
-PLATFORMS = ["media_player", "select", "number", "sensor"]
+PLATFORMS = ["media_player", "select"]
 
 
 @dataclass(slots=True)
