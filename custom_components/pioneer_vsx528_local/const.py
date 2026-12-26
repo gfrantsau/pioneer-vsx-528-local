@@ -29,6 +29,23 @@ ATTR_TONE = "tone"
 ATTR_TREBLE = "treble"
 ATTR_BASS = "bass"
 
+VSX_528_SOURCES = {
+    1: "CD",
+    2: "Tuner",
+    4: "DVD",
+    5: "TV",
+    6: "Sat/Cbl",
+    15: "DVR/BDR",
+    17: "iPod/USB",
+    25: "BD",
+    33: "Adapter",
+    38: "Netradio",
+    44: "Media Server",
+    45: "Favorites",
+    48: "HDMI/MHL",
+    49: "Game",
+}
+
 PLATFORMS = ["media_player", "select", "number", "sensor"]
 
 
