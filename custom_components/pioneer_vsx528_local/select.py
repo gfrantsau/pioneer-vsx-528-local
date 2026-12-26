@@ -63,7 +63,7 @@ class ListeningModeSelect(CoordinatorEntity, SelectEntity):
     @property
     def current_option(self) -> str | None:
         """Return current listening mode."""
-        return self._pioneer.properties.listening_mode
+        return self._pioneer.properties.listening_mode or self._runtime.last_listening_mode
 
     async def async_select_option(self, option: str) -> None:
         """Select a listening mode."""
@@ -73,3 +73,5 @@ class ListeningModeSelect(CoordinatorEntity, SelectEntity):
             if name == option
         )
         await self._pioneer.select_listening_mode(mode_id)
+        self._runtime.last_listening_mode = option
+        self._coordinator.notify()
