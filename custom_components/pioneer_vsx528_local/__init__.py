@@ -55,6 +55,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if Zone.Z1 not in pioneer.properties.zones:
             raise ConfigEntryNotReady("Main Zone was not discovered")
         pioneer.properties.set_source_dict(VSX_528_SOURCES)
+        await pioneer.query_device_info()
+        if pioneer.properties.power.get(Zone.Z1):
+            await pioneer.send_command(
+                "query_listening_mode",
+                zone=Zone.Z1,
+                ignore_error=True,
+            )
         for zone in pioneer.properties.zones:
             await pioneer.send_command(
                 "query_mute",
