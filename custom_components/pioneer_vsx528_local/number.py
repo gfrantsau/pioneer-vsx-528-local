@@ -54,8 +54,14 @@ class FMFrequencyNumber(CoordinatorEntity, NumberEntity):
 
     @property
     def available(self) -> bool:
-        """Return whether tuner state can be accessed."""
-        return self._pioneer.available
+        """Return whether the tuner is the active source."""
+        source_id = self._pioneer.properties.source_id.get(TunerBand.FM and __import__("aiopioneer.const", fromlist=["Zone"]).Zone.Z1)
+        source_name = (
+            self._pioneer.properties.get_source_name(source_id)
+            if source_id is not None
+            else None
+        )
+        return self._pioneer.available and source_name == "Tuner"
 
     @property
     def native_value(self) -> float | None:
